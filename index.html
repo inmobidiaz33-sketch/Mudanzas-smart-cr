@@ -1,6 +1,122 @@
-MUDANZAS SMART CR
-Confianza, responsabilidad y respaldo
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mudanzas Smart CR | Mudanzas profesionales</title>
+<meta name="description" content="Mudanzas Smart CR. Servicio profesional de mudanzas, empaque y transporte en Costa Rica. Cotización gratis por WhatsApp.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:#263449;background:#fff}
+header{background:#102d50;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:21px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
+.hero{background:linear-gradient(120deg,#102d50,#1769a5);color:white;padding:75px 7%;text-align:center}
+.hero h1{font-size:38px;margin:0 0 15px}
+.hero p{font-size:18px;line-height:1.6}
+.btn{display:inline-block;background:#f0a92e;color:#102d50;padding:15px 25px;border-radius:7px;text-decoration:none;font-weight:bold;margin-top:15px}
+section{padding:50px 7%;text-align:center}
+h2{color:#123b65;font-size:28px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:30px}
+.service{padding:25px;border:1px solid #e0e7ef;border-radius:12px;box-shadow:0 3px 12px #0000000b}
+.service h3{color:#1769a5}
+.about{background:#f2f6fa;line-height:1.8}
+form{max-width:520px;margin:25px auto;text-align:left}
+input,textarea{width:100%;padding:14px;margin:8px 0 15px;border:1px solid #ccd5df;border-radius:7px;font-size:15px}
+button{background:#1769a5;color:white;border:0;padding:16px;border-radius:7px;font-size:16px;font-weight:bold;width:100%}
+footer{background:#102d50;color:white;text-align:center;padding:30px;line-height:1.8}
+.whatsapp{position:fixed;bottom:20px;right:18px;background:#20b85a;color:white;padding:15px;border-radius:40px;text-decoration:none;font-weight:bold;box-shadow:0 3px 12px #777}
+</style>
+</head>
+<body>
 
-Servicios Cotizar Contacto
-Tu mudanza en buenas manos
-Protegemos tus muebles y pertenencias con personal calificado
+<header>
+<div class="logo">MUDANZAS SMART CR</div>
+<nav>
+<a href="#servicios">Servicios</a>
+<a href="#nosotros">Nosotros</a>
+<a href="#cotizar">Cotizar</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Tu mudanza en buenas manos</h1>
+<p>Confianza, responsabilidad y respaldo.<br>
+Protegemos tus muebles y pertenencias con personal calificado.</p>
+<a class="btn" href="#cotizar">SOLICITAR COTIZACIÓN GRATIS</a>
+</div>
+
+<section id="servicios">
+<h2>Nuestros servicios</h2>
+<p>Soluciones para tu hogar y empresa.</p>
+<div class="services">
+<div class="service">
+<h3>🚚 Mudanzas</h3>
+<p>Transporte seguro de muebles y pertenencias en camiones cerrados.</p>
+</div>
+<div class="service">
+<h3>📦 Empaque</h3>
+<p>Protección de muebles, electrodomésticos y artículos delicados.</p>
+</div>
+<div class="service">
+<h3>🏠 Desempaque</h3>
+<p>Organización y desembalaje de tus pertenencias en el destino.</p>
+</div>
+<div class="service">
+<h3>🛡️ Protección</h3>
+<p>Cobertores, mantas y personal calificado para cuidar tus bienes.</p>
+</div>
+</div>
+</section>
+
+<section class="about" id="nosotros">
+<h2>¿Por qué elegir Mudanzas Smart CR?</h2>
+<p>Trabajamos con responsabilidad, compromiso y atención a cada detalle.</p>
+<p>Tu tranquilidad y la protección de tus pertenencias son nuestra prioridad.</p>
+<p><strong>Visita y cotización gratis.</strong></p>
+</section>
+
+<section id="cotizar">
+<h2>Solicita tu cotización</h2>
+<p>Completa los datos y envíanos tu solicitud por WhatsApp.</p>
+<form id="formulario">
+<label>Nombre completo</label>
+<input id="nombre" required placeholder="Tu nombre">
+<label>Teléfono</label>
+<input id="telefono" required placeholder="Tu número">
+<label>Dirección de origen</label>
+<input id="origen" required placeholder="¿Dónde inicia la mudanza?">
+<label>Dirección de destino</label>
+<input id="destino" required placeholder="¿A dónde llevamos tus muebles?">
+<label>Fecha aproximada</label>
+<input id="fecha" type="date">
+<label>Detalles de la mudanza</label>
+<textarea id="detalles" rows="4" placeholder="Muebles, cantidad de artículos y servicios adicionales"></textarea>
+<button type="submit">ENVIAR SOLICITUD POR WHATSAPP</button>
+</form>
+</section>
+
+<footer>
+<strong>MUDANZAS SMART CR</strong>
+<p>Confianza, responsabilidad y respaldo.</p>
+<p>WhatsApp: 7017-2543</p>
+<p>© 2026 Mudanzas Smart CR. Todos los derechos reservados.</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/50670172543">WhatsApp</a>
+
+<script>
+document.getElementById("formulario").addEventListener("submit",function(e){
+e.preventDefault();
+const mensaje="Solicitud de cotización - Mudanzas Smart CR\n"+
+"Nombre: "+document.getElementById("nombre").value+"\n"+
+"Teléfono: "+document.getElementById("telefono").value+"\n"+
+"Origen: "+document.getElementById("origen").value+"\n"+
+"Destino: "+document.getElementById("destino").value+"\n"+
+"Fecha: "+document.getElementById("fecha").value+"\n"+
+"Detalles: "+document.getElementById("detalles").value;
+window.open("https://wa.me/50670172543?text="+encodeURIComponent(mensaje),"_blank");
+});
+</script>
+</body>
+</html>
