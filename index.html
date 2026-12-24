@@ -105,18 +105,66 @@ Protegemos tus muebles y pertenencias con personal calificado.</p>
 
 <a class="whatsapp" href="https://wa.me/50670172543">WhatsApp</a>
 
-<script>
-document.getElementById("formulario").addEventListener("submit",function(e){
-e.preventDefault();
-const mensaje="Solicitud de cotización - Mudanzas Smart CR\n"+
-"Nombre: "+document.getElementById("nombre").value+"\n"+
-"Teléfono: "+document.getElementById("telefono").value+"\n"+
-"Origen: "+document.getElementById("origen").value+"\n"+
-"Destino: "+document.getElementById("destino").value+"\n"+
-"Fecha: "+document.getElementById("fecha").value+"\n"+
-"Detalles: "+document.getElementById("detalles").value;
-window.open("https://wa.me/50670172543?text="+encodeURIComponent(mensaje),"_blank");
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC_RVXPDRmK5h0x9i-o1sB9R_T6e-rSEYk",
+  authDomain: "mudanzas-smart-cr.firebaseapp.com",
+  projectId: "mudanzas-smart-cr",
+  storageBucket: "mudanzas-smart-cr.firebasestorage.app",
+  messagingSenderId: "301788361092",
+  appId: "1:301788361092:web:e2515f3ddbca02f6cdedd1"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+document.getElementById("formulario").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const datos = {
+    nombre: document.getElementById("nombre").value.trim(),
+    telefono: document.getElementById("telefono").value.trim(),
+    origen: document.getElementById("origen").value.trim(),
+    destino: document.getElementById("destino").value.trim(),
+    fecha: document.getElementById("fecha").value,
+    detalles: document.getElementById("detalles").value.trim(),
+    estado: "pendiente",
+    fechaRegistro: serverTimestamp()
+  };
+
+  try {
+    await addDoc(collection(db, "solicitudes_mudanza"), datos);
+
+    const mensaje =
+      "Nueva solicitud de cotización - Mudanzas Smart CR\n\n" +
+      "Nombre: " + datos.nombre + "\n" +
+      "Teléfono: " + datos.telefono + "\n" +
+      "Origen: " + datos.origen + "\n" +
+      "Destino: " + datos.destino + "\n" +
+      "Fecha: " + datos.fecha + "\n" +
+      "Detalles: " + datos.detalles;
+
+    alert("¡Solicitud guardada correctamente!");
+
+    window.location.href =
+      "https://wa.me/50670172543?text=" +
+      encodeURIComponent(mensaje);
+
+  } catch (error) {
+    console.error("Error:", error);
+    alert("No se pudo guardar la solicitud. Inténtalo nuevamente.");
+  }
 });
 </script>
+
 </body>
 </html>
